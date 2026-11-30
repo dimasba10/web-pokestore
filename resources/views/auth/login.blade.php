@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — POKESTORE</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-heading { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#090a0f] text-slate-100 min-h-screen flex flex-col justify-between px-4 py-8">
+
+    <div class="max-w-md w-full mx-auto my-auto">
+        <div class="text-center mb-8">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 font-heading font-bold text-2xl text-white">
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span>POKE<span class="text-amber-400">STORE</span>.</span>
+            </a>
+            <p class="text-xs text-slate-400 mt-2">Masuk ke akun kolektor atau admin</p>
+        </div>
+
+        <div class="bg-[#11131c] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <h1 class="font-heading text-xl font-bold text-white mb-1">Login</h1>
+            <p class="text-xs text-slate-400 mb-6">Masukkan email dan password Anda.</p>
+
+            @if ($errors->any())
+                <div class="mb-5 bg-red-500/10 border border-red-500/20 text-red-300 text-xs p-4 rounded-2xl">
+                    <ul class="list-disc pl-4 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
+                @csrf
+
+                <div>
+                    <label for="email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
+                           placeholder="nama@email.com"
+                           class="w-full bg-[#090a0f] border border-white/10 rounded-xl px-4 py-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+                    <input type="password" id="password" name="password" required
+                           placeholder="••••••••"
+                           class="w-full bg-[#090a0f] border border-white/10 rounded-xl px-4 py-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                </div>
+
+                <button type="submit" class="w-full mt-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-3.5 rounded-xl transition shadow-lg shadow-amber-400/15">
+                    Masuk Sekarang
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-white/5 text-center text-xs text-slate-400">
+                Belum punya akun lelang?
+                <a href="{{ route('register') }}" class="text-amber-400 hover:text-amber-300 font-semibold">Buat akun baru</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-8">
+        <a href="{{ route('home') }}" class="text-xs text-slate-400 hover:text-white transition">← Kembali ke Etalase Utama</a>
+    </div>
+
+</body>
+</html>
